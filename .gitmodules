@@ -1,0 +1,3 @@
+[submodule "qianli_vision"]
+	path = qianli_vision
+	url = https://github.com/Ethereal1024/qianli_vision.git
