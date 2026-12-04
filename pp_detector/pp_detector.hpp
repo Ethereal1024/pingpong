@@ -1,4 +1,4 @@
-#include "ql/yolo_detector.hpp"
+#include "iris/yolo_detector.hpp"
 
 struct PpDetection
 {
@@ -7,10 +7,10 @@ struct PpDetection
   int r;
 };
 
-class PpDetector : public ql::YoloDetector<PpDetection>
+class PpDetector : public iris::YoloDetector<PpDetection>
 {
 public:
-  using ql::YoloDetector<PpDetection>::YoloDetector;
+  using iris::YoloDetector<PpDetection>::YoloDetector;
 
 private:
   std::vector<PpDetection> parse(const std::vector<cv::Mat> & outputs, float scale) override;

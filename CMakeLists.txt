@@ -9,14 +9,14 @@ find_package(OpenCV REQUIRED)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_subdirectory(qianli_vision)
+add_subdirectory(iris)
 
 add_executable(${PROJECT_NAME}
     main.cpp
     pp_detector/pp_detector.cpp
-    calibrate.cpp
+    # calibrate.cpp
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
-    qianli_vision
+    iris
 )

@@ -1,5 +1,5 @@
-#include "ql/qianli_vision.hpp"
+#include "iris/qianli_vision.hpp"
 
 int main() {
-  ql::CameraCalibrator calibrator();
+  iris::CameraCalibrator calibrator();
 }

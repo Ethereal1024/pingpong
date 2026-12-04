@@ -1,8 +1,8 @@
 #include <opencv2/opencv.hpp>
 
-#include "ql/qianli_vision.hpp"
+#include "iris/iris.hpp"
 #include "pp_detector/pp_detector.hpp"
-using namespace ql;
+using namespace iris;
 
 int main() {
   HikCamera camera(20, 10.0f);
