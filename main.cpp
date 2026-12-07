@@ -10,9 +10,8 @@ int main() {
   PpDetector detector(backend);
 
   while (true) {
-    cv::Mat img;
-    std::chrono::steady_clock::time_point timestamp;
-    camera.read(img, timestamp);
+    ImageStamped imgst = camera.read();
+    cv::Mat & img = imgst.image;
 
     std::vector<PpDetection> results = detector.detect(img);
     if (!results.empty()) {
