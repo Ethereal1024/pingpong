@@ -17,6 +17,13 @@ add_executable(${PROJECT_NAME}
     # calibrate.cpp
 )
 
+add_executable(calib calib_capture.cpp)
+
 target_link_libraries(${PROJECT_NAME} PRIVATE
+    iris
+)
+
+
+target_link_libraries(calib PRIVATE
     iris
 )
