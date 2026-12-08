@@ -6,19 +6,19 @@ using namespace iris;
 
 int main() {
   HikCamera camera(20, 10.0f);
-  TensorrtBackend backend("./assets/best.onnx");
-  PpDetector detector(backend);
+  // TensorrtBackend backend("./assets/best.onnx");
+  // PpDetector detector(backend);
 
   while (true) {
     ImageStamped imgst = camera.read();
     cv::Mat & img = imgst.image;
 
-    std::vector<PpDetection> results = detector.detect(img);
-    if (!results.empty()) {
-      PpDetection d = results[0];
-      cv::circle(img, cv::Point(d.x, d.y), d.r, cv::Scalar(0, 255, 0), 2,
-                 cv::LINE_AA);
-    }
+    // std::vector<PpDetection> results = detector.detect(img);
+    // if (!results.empty()) {
+    //   PpDetection d = results[0];
+    //   cv::circle(img, cv::Point(d.x, d.y), d.r, cv::Scalar(0, 255, 0), 2,
+    //              cv::LINE_AA);
+    // }
 
     cv::imshow("Hikvision Camera", img);
     if (cv::waitKey(1) == 27) break;
