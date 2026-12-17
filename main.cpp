@@ -26,15 +26,72 @@ void detect_test()
   }
 }
 
-void vector_test() {
-  vtb::Vector3f a(2.2, 3.5, 6.7);
-  vtb::Vector3f b = {4, 5, 6};
-  std::cout << (a.x * b).to_string(3) << "\n";
-  std::cout << a.x << "\n";
-  std::cout << b.to_string() << "\n";
+void calibrate()
+{
+  iris::HikCamera camera(20, 10.0f);
+  iris::CameraCalibrator calibrator(camera, cv::Size(11, 8), 15);
+  calibrator.calibrate().save("./configs/camera.yaml");
 }
 
-int main() {
-  vector_test();
-  return 0; 
+void tag_test()
+{
+  HikCamera camera(20, 10.0f);
+  while (true) {
+    auto dictionary = cv::aruco::getPredefinedDictionary(cv::aruco::DICT_APRILTAG_36h11);
+    cv::aruco::DetectorParameters params;
+
+    params.cornerRefinementMethod = cv::aruco::CORNER_REFINE_SUBPIX;
+    params.cornerRefinementWinSize = 5;
+    params.cornerRefinementMaxIterations = 30;
+    params.cornerRefinementMinAccuracy = 0.01;
+
+    cv::aruco::ArucoDetector detector(dictionary, params);
+
+    while (true) {
+      ImageStamped imgst = camera.read();
+      cv::Mat & img = imgst.image;
+
+      std::vector<int> ids;
+      std::vector<std::vector<cv::Point2f>> corners;
+
+      detector.detectMarkers(img, corners, ids);
+      cv::aruco::drawDetectedMarkers(img, corners, ids);
+      cv::imshow("Hikvision Camera", img);
+      if (cv::waitKey(1) == 27) break;
+    }
+  }
+}
+
+void get_tag(int id)
+{
+  auto dictionary = cv::aruco::getPredefinedDictionary(cv::aruco::DICT_APRILTAG_36h11);
+  cv::Mat marker;
+  cv::aruco::generateImageMarker(
+    dictionary,
+    id,   // 标签ID
+    600,  // 图像边长 (px)
+    marker,
+    1  // 黑色边框位宽
+  );
+
+  cv::copyMakeBorder(marker, marker, 100, 100, 100, 100, cv::BORDER_CONSTANT, cv::Scalar(255));
+  std::string name = "tag_";
+  name += std::to_string(id);
+  name += ".png";
+  cv::imwrite(name, marker);
+}
+
+void vector_test()
+{
+  vtb::Vector3f a(2.27908, 3.5, 6.7906);
+  vtb::Vector3f b = {4, 5, 6.908};
+  std::cout << a.x * b << "\n";
+  std::cout << a.x << "\n";
+  std::cout << b << "\n";
+}
+
+int main()
+{
+  calibrate();
+  return 0;
 }
