@@ -1,3 +1,6 @@
 [submodule "iris"]
-	path = iris
+	path = src/iris
 	url = https://github.com/Ethereal1024/iris.git
+[submodule "src/vertebra"]
+	path = src/vertebra
+	url = https://github.com/Ethereal1024/vertebra
