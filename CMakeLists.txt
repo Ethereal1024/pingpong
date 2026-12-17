@@ -9,21 +9,24 @@ find_package(OpenCV REQUIRED)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_subdirectory(iris)
+add_subdirectory(src/iris)
+add_subdirectory(src/vertebra)
+add_subdirectory(src/pp_detector)
 
 add_executable(${PROJECT_NAME}
     main.cpp
-    pp_detector/pp_detector.cpp
     # calibrate.cpp
 )
 
-add_executable(calib calib_capture.cpp)
+# add_executable(calib calib_capture.cpp)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
     iris
+    pp_detector
+    vertebra
 )
 
 
-target_link_libraries(calib PRIVATE
-    iris
-)
+# target_link_libraries(calib PRIVATE
+#     iris
+# )
