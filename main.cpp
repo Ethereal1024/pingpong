@@ -30,7 +30,8 @@ void calibrate()
 {
   iris::HikCamera camera(20, 10.0f);
   iris::CameraCalibrator calibrator(camera, cv::Size(11, 8), 15);
-  calibrator.calibrate().save("./configs/camera.yaml");
+  auto camParams = calibrator.calibrate();
+  iris::save("./configs/camera2.yaml", camParams, "camera_params");
 }
 
 void tag_test()
