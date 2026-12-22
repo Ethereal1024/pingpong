@@ -12,6 +12,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_subdirectory(src/iris)
 add_subdirectory(src/vertebra)
 add_subdirectory(src/pp_detector)
+add_subdirectory(src/img2cam)
 
 add_executable(${PROJECT_NAME}
     main.cpp
@@ -24,6 +25,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     iris
     pp_detector
     vertebra
+    img2cam
 )
 
 

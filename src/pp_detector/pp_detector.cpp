@@ -10,9 +10,9 @@ std::vector<PpDetection> PpDetector::parse(const std::vector<cv::Mat> & outputs,
 
   cv::Mat pred = out.reshape(1, rows);
 
-  std::vector<cv::Rect> boxes;
+  std::vector<cv::Rect2d> boxes;
   std::vector<float> confidencies;
-  std::vector<int> xs, ys, rs;
+  std::vector<PpDetection> candidates;
 
   for (int c = 0; c < cols; ++c) {
     const float conf = pred.at<float>(4, c);
@@ -28,9 +28,7 @@ std::vector<PpDetection> PpDetector::parse(const std::vector<cv::Mat> & outputs,
     const int l = static_cast<int>(x - w * 0.5f);
     const int t = static_cast<int>(y - h * 0.5f);
 
-    xs.push_back(static_cast<int>(x));
-    ys.push_back(static_cast<int>(y));
-    rs.push_back(static_cast<int>((w + h) * 0.25));
+    candidates.push_back({x, y, (w + h) * 0.25f});
 
     boxes.emplace_back(l, t, static_cast<int>(w), static_cast<int>(h));
     confidencies.push_back(conf);
@@ -41,9 +39,5 @@ std::vector<PpDetection> PpDetector::parse(const std::vector<cv::Mat> & outputs,
     cv::dnn::NMSBoxes(boxes, confidencies, conf_threshold_, nms_threshold_, indices);
   }
 
-  std::vector<PpDetection> results;
-  for (int idx : indices) {
-    results.push_back({xs[idx], ys[idx], rs[idx]});
-  }
-  return results;
+  return candidates;
 }

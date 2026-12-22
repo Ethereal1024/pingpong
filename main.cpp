@@ -1,5 +1,6 @@
 #include <opencv2/opencv.hpp>
 
+#include "img2cam.hpp"
 #include "iris/iris.hpp"
 #include "pp_detector.hpp"
 #include "vertebra.hpp"
@@ -11,6 +12,9 @@ void detect_test()
   TensorrtBackend backend("./assets/best.onnx");
   PpDetector detector(backend);
 
+  CameraParams camParams;
+  iris::load<CameraParams>("./configs/camera2.yaml", camParams, "camera_params");
+
   while (true) {
     ImageStamped imgst = camera.read();
     cv::Mat & img = imgst.image;
@@ -19,6 +23,14 @@ void detect_test()
     if (!results.empty()) {
       PpDetection d = results[0];
       cv::circle(img, cv::Point(d.x, d.y), d.r, cv::Scalar(0, 255, 0), 2, cv::LINE_AA);
+      cv::Vec3d positionCam =
+        img2cam(d.x, d.y, d.r, 0.02, camParams.camera_matrix, camParams.dist_coeffs);
+
+      for (int i = 0; i < 3; ++i) {
+        cv::putText(
+          img, cv::format("%c: %8.3f m", 'X' + i, positionCam[i]), cv::Point(20, 35 + i * 30),
+          cv::FONT_HERSHEY_SIMPLEX, 0.8, cv::Scalar(0, 255, 0), 2, cv::LINE_AA);
+      }
     }
 
     cv::imshow("Hikvision Camera", img);
@@ -93,6 +105,6 @@ void vector_test()
 
 int main()
 {
-  calibrate();
+  detect_test();
   return 0;
 }

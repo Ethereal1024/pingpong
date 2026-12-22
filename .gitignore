@@ -1,5 +1,7 @@
 build
-assets
 .vscode
 *.clc
 *.png
+*.engine
+*.py
+*.csv

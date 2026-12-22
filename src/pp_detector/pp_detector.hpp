@@ -2,9 +2,9 @@
 
 struct PpDetection
 {
-  int x;
-  int y;
-  int r;
+  float x;
+  float y;
+  float r;
 };
 
 class PpDetector : public iris::YoloDetector<PpDetection>
