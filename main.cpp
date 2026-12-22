@@ -129,7 +129,6 @@ void detect_test()
 
       float r = d.r * 1.5f;
       cv::Rect rect(cvFloor(d.x - r), cvFloor(d.y - r), cvCeil(2 * r), cvCeil(2 * r));
-
       rect &= cv::Rect(0, 0, img.cols, img.rows);
 
       if (!rect.empty()) {
@@ -146,7 +145,7 @@ void detect_test()
           center.y += rect.y;
 
           if (radius > 0.9 * d.r && radius < 1.1 * d.r) {
-            float rate = 1;
+            float rate = 0;
             d.x = rate * d.x + (1 - rate) * center.x;
             d.y = rate * d.y + (1 - rate) * center.y;
             d.r = rate * d.r + (1 - rate) * radius;
