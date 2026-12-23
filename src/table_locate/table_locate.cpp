@@ -5,7 +5,7 @@ std::vector<cv::Point3f> make_tag(float x, float y, float size)
   return {{x, y + size, 0}, {x + size, y + size, 0}, {x + size, y, 0}, {x, y, 0}};
 }
 
-cv::aruco::Board make_board(const LocateConfig & config)
+cv::Ptr<cv::aruco::Board> make_board(const LocateConfig & config)
 {
   float tag_padding = config.tag_padding;
   float tag_size = config.tag_size;
@@ -20,7 +20,11 @@ cv::aruco::Board make_board(const LocateConfig & config)
     // clang-format on
   };
 
-  return cv::aruco::Board(tag_points, config.tag_dict, config.tag_ids);
+#if CV_VERSION_MAJOR > 4 || (CV_VERSION_MAJOR == 4 && CV_VERSION_MINOR >= 7)
+  return cv::makePtr<cv::aruco::Board>(tag_points, config.tag_dict, config.tag_ids);
+#else
+  return cv::aruco::Board::create(tag_points, config.tag_dict, config.tag_ids);
+#endif
 }
 
 bool locate_table(
@@ -32,7 +36,7 @@ bool locate_table(
   std::vector<cv::Point2f> image_points;
 
   auto board = make_board(config);
-  cv::aruco::getBoardObjectAndImagePoints(&board, corners, ids, object_points, image_points);
+  cv::aruco::getBoardObjectAndImagePoints(board, corners, ids, object_points, image_points);
 
   return cv::solvePnP(
     object_points, image_points, cam_params.camera_matrix, cam_params.dist_coeffs, rvec, tvec,

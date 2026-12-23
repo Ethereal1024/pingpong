@@ -23,7 +23,7 @@ IRIS_SERIALIZE_DEF(
   IRIS_SERIALIZE_ELEMENT(tag_dict); IRIS_SERIALIZE_ELEMENT(tag_ids);)
 
 std::vector<cv::Point3f> make_tag(float x, float y, float size);
-cv::aruco::Board make_board(const LocateConfig & config);
+cv::Ptr<cv::aruco::Board> make_board(const LocateConfig & config);
 bool locate_table(
   const std::vector<int> & ids, const std::vector<std::vector<cv::Point2f>> & corners,
   const iris::CameraParams & cam_params, const LocateConfig & config, cv::Vec3d & rvec,
