@@ -32,7 +32,7 @@ bool locate_table(
   std::vector<cv::Point2f> image_points;
 
   auto board = make_board(config);
-  board.matchImagePoints(corners, ids, object_points, image_points);
+  cv::aruco::getBoardObjectAndImagePoints(&board, corners, ids, object_points, image_points);
 
   return cv::solvePnP(
     object_points, image_points, cam_params.camera_matrix, cam_params.dist_coeffs, rvec, tvec,
