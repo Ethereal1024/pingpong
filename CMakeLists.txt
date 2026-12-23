@@ -13,6 +13,7 @@ add_subdirectory(src/iris)
 add_subdirectory(src/vertebra)
 add_subdirectory(src/pp_detector)
 add_subdirectory(src/img2cam)
+add_subdirectory(src/table_locate)
 
 add_executable(${PROJECT_NAME}
     main.cpp
@@ -26,6 +27,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     pp_detector
     vertebra
     img2cam
+    table_locate
 )
 
 
