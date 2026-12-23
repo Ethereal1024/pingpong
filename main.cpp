@@ -16,6 +16,7 @@ LocateConfig get_locate_config()
   config.tag_size = 0.060f;
   config.tag_padding = 0.010f;
   config.tag_dict = cv::aruco::getPredefinedDictionary(cv::aruco::DICT_APRILTAG_36h11);
+  return config;
 }
 
 void detect_test()
