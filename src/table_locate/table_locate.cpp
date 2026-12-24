@@ -20,11 +20,7 @@ cv::Ptr<cv::aruco::Board> make_board(const LocateConfig & config)
     // clang-format on
   };
 
-#if CV_VERSION_MAJOR > 4 || (CV_VERSION_MAJOR == 4 && CV_VERSION_MINOR >= 7)
   return cv::makePtr<cv::aruco::Board>(tag_points, config.tag_dict, config.tag_ids);
-#else
-  return cv::aruco::Board::create(tag_points, config.tag_dict, config.tag_ids);
-#endif
 }
 
 bool locate_table(

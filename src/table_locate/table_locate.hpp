@@ -1,11 +1,11 @@
 #pragma once
 
-#include <opencv2/opencv.hpp>
 #include <opencv2/aruco.hpp>
+#include <opencv2/opencv.hpp>
 #include <vector>
 
-#include "iris/storage.hpp"
 #include "iris/camera_calibrate.hpp"
+#include "iris/storage.hpp"
 
 struct LocateConfig
 {
