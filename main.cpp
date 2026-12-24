@@ -22,7 +22,7 @@ LocateConfig get_locate_config()
 void detect_test()
 {
   HikCamera camera(20, 10.0f);
-  TensorrtBackend backend("./assets/best.onnx");
+  TensorrtBackend backend("./assets/best.engine");
   PpDetector detector(backend);
 
   CameraParams camParams;
